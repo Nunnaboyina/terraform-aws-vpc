@@ -68,7 +68,7 @@ resource "aws_subnet" "database" {
 #creating database subnet group --> for RDS instances for future use
 resource "aws_db_subnet_group" "roboshop" {
   name       = local.common_name
-  subnet_ids = aws_route_table.database[*].id
+  subnet_ids = aws_subnet.database[*].id
 
   tags = local.common_tags
 }
